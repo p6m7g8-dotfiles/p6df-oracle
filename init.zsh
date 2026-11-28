@@ -22,6 +22,8 @@ p6df::modules::oracle::deps() {
 ######################################################################
 p6df::modules::oracle::external::brews() {
 
+  p6df::core::homebrew::cmd::brew tap InstantClientTap/instantclient
+  p6df::core::homebrew::cmd::brew trust instantclienttap/instantclient
   p6df::core::homebrew::cli::brew::install InstantClientTap/instantclient/instantclient-sqlplus
   p6df::core::homebrew::cli::brew::install InstantClientTap/instantclient/instantclient-tools
 
