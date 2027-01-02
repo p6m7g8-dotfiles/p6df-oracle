@@ -23,9 +23,15 @@ p6df::modules::oracle::cli::docker::build() {
 ######################################################################
 p6df::modules::oracle::cli::docker::run() {
 
-  local now_eps=$(p6_dt_now_epoch_seconds)
+  if [ -z "${ORACLE_PWD:-}" ]; then
+    p6_error "ORACLE_PWD is empty: export ORACLE_PWD before running the oracle container"
+    return 1
+  fi
+  export ORACLE_PWD
 
-  docker run -d --name "oracle-${now_eps}" -e 'ACCEPT_EULA=Y' -e 'ORACLE_PWD=$ORACLE_PWD' -p 11521:11521 oracle/database:18.4.0-xe
+  local now_eps=$(p6_date_point_now_epoch_seconds)
+
+  docker run -d --name "oracle-${now_eps}" -e 'ACCEPT_EULA=Y' -e ORACLE_PWD -p 11521:11521 oracle/database:18.4.0-xe
 
   p6_return_void
 }

@@ -9,8 +9,10 @@
 ######################################################################
 p6df::modules::oracle::cli::build() {
 
-  p6_run_dir "$P6_DFZ_SRC_DIR/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles/18.4.0" p6df::modules::oracle::build::download
-  p6_run_dir "$P6_DFZ_SRC_DIR/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles" p6df::modules::oracle::build::docker
+  local dockerfiles="$P6_DFZ_SRC_DIR/oracle/docker-images/OracleDatabase/SingleInstance/dockerfiles"
+
+  p6_run_dir "$dockerfiles/18.4.0" p6df::modules::oracle::cli::build::download
+  p6_run_dir "$dockerfiles" p6df::modules::oracle::cli::docker::build
 
   p6_return_void
 }
