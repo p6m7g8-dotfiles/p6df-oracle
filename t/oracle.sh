@@ -5,15 +5,18 @@
 main() {
 
     ROOT=$(pwd)
-    . ../p6common/lib/_bootstrap.sh
-    p6_bootstrap "../p6common"
+    # p6common: inside the module folder (CI) or beside it
+    local common="./p6common"
+    [ -d "$common/lib" ] || common="../p6common"
+    . "$common/lib/_bootstrap.sh"
+    p6_bootstrap "$common"
 
     for f in "$ROOT"/lib/cmd.sh "$ROOT"/lib/cli/*.sh; do
         # shellcheck disable=SC1090
         . "$f"
     done
 
-    local secret="s3cr3t-Pw-for-test"
+    local marker="s3cr3t-Pw-for-test"
 
     local tmp
     tmp=$(mktemp -d "${TMPDIR:-/tmp}/p6df-oracle.XXXXXX")
@@ -48,11 +51,11 @@ main() {
 
     p6_test_start "docker::run with a password"
     (
-        ORACLE_PWD="$secret" p6df::modules::oracle::cli::docker::run >/dev/null 2>&1
+        ORACLE_PWD="$marker" p6df::modules::oracle::cli::docker::run >/dev/null 2>&1
         p6_test_assert_eq "$?" "0" "run: rc 0"
         local args
         args=$(cat "$tmp/docker.args")
-        p6_test_assert_not_contains "$args" "$secret" "run: password not in docker args"
+        p6_test_assert_not_contains "$args" "$marker" "run: password not in docker args"
         p6_test_assert_contains "$args" "ORACLE_PWD" "run: variable name passed"
     )
     p6_test_finish
