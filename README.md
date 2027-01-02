@@ -42,6 +42,8 @@ TODO: Add a short summary of this module.
 
 - `p6df::modules::oracle::cli::docker::build()`
 - `p6df::modules::oracle::cli::docker::run()`
+  - Environment:
+    - ORACLE_PWD
 
 #### p6df-oracle
 
@@ -58,6 +60,8 @@ TODO: Add a short summary of this module.
 - `p6df::modules::oracle::cmd::sql(...)`
   - Args:
     - ...
+  - Environment:
+    - ORACLE_PWD
 
 ## Hierarchy
 
@@ -69,9 +73,11 @@ TODO: Add a short summary of this module.
 │   │   ├── build.sh
 │   │   └── docker.sh
 │   └── cmd.sh
-└── README.md
+├── README.md
+└── t
+    └── oracle.sh
 
-3 directories, 5 files
+4 directories, 6 files
 ```
 
 ## Author
